@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: oklch(0.16 0.02 255);
+  --color-foreground: oklch(0.96 0.01 250);
+
+  --color-card: oklch(0.21 0.025 255);
+  --color-card-foreground: oklch(0.96 0.01 250);
+
+  --color-muted: oklch(0.28 0.02 255);
+  --color-muted-foreground: oklch(0.72 0.02 250);
+
+  --color-primary: oklch(0.68 0.16 245);
+  --color-primary-foreground: oklch(0.16 0.02 255);
+
+  --color-accent: oklch(0.78 0.13 200);
+  --color-accent-foreground: oklch(0.16 0.02 255);
+
+  --color-border: oklch(0.4 0.03 250 / 0.25);
+
+  --font-sans: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius: 1rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: oklch(0.68 0.16 245 / 0.3);
+    color: var(--color-foreground);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-background);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+      to bottom,
+      var(--color-primary),
+      var(--color-accent)
+    );
+    border-radius: 9999px;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: oklch(0.22 0.025 255 / 0.55);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid oklch(0.6 0.05 250 / 0.12);
+  }
+
+  .text-gradient {
+    background: linear-gradient(
+      90deg,
+      var(--color-primary),
+      var(--color-accent)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .glow-primary {
+    box-shadow: 0 0 40px -8px oklch(0.68 0.16 245 / 0.55);
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(oklch(0.6 0.05 250 / 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, oklch(0.6 0.05 250 / 0.06) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+}
+
+@keyframes aurora {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate(4%, -6%) scale(1.15);
+    opacity: 1;
+  }
+}
+
+.animate-aurora {
+  animation: aurora 14s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.animate-blink {
+  animation: blink 1s step-end infinite;
+}
